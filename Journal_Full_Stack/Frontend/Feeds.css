@@ -1,0 +1,54 @@
+/* Remove default spacing */
+body {
+  margin: 0;
+  background-color: #f6f1e8;   /* journal theme background */
+  font-family: Georgia, serif;
+}
+
+/* Top bar like a simple header */
+
+
+/* Logout button styling (journal style) */
+.top-bar .btn-danger {
+  margin:5px;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 18px;
+
+  transition: all 0.25s ease;
+}
+
+.top-bar .btn-danger:hover {
+  background-color: #5e452d;    
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.allPosts{
+   display:flex;
+   flex-direction: column;
+   gap:15px;
+    padding:5px;
+    width:1510px;
+    margin:auto; 
+    
+}
+.Post{
+   transform: translateY(-2px);
+   font-family:"Libre Baskerville";
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+   padding: 5px;
+   border-radius: 5px;
+    
+}
+.btn.viewPostBtn{
+background-color: #0ca09b;   /* darker ink */
+color: white;
+
+  transform: translateY(-2px); /* slight lift */
+  box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+
+ 
+
+
+}

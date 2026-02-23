@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link href="./Login.css" rel="stylesheet"/>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+
+
+<body class="d-flex justify-content-center align-items-center vh-100">
+  <div class="card" style="width: 500px;">
+    <div class="card-body">
+      <h1 class="card-title text-center">Welcome to My Journal</h1>
+      <p class="card-text text-center">Login Here If you have an account. Have a nice day 🤗</p>
+      <form action="" id="loginForm">
+        <div class="mb-3">
+          <label for="Email" class="form-label">Email address</label>
+          <input type="email" name="email" class="form-control" id="Email">
+          <div class="form-text">We'll never share your email with anyone else.</div>
+        </div>
+        <div class="mb-3">
+          <label for="Password" class="form-label">Password</label>
+          <input type="password" name="password" class="form-control" id="Password">
+        </div>
+        <button type="submit" class="btn btn-success" id="loginButton" >Log In</button>
+      </form>
+      <!-- <a href="./Feeds.html" class="btn btn-success w-100">Log In</a> -->
+      <p class="mt-2">Not logged in yet! <a href="./Registration.html">Register here</a></p>
+    </div>
+  </div>
+
+</body>
+<script>
+const form=document.getElementById('loginForm');
+    form.addEventListener('submit',async(e)=>{
+      e.preventDefault();
+      const formData=new URLSearchParams(new FormData(form));
+      const response=await fetch('http://localhost:3000/login',{
+        method:'POST',
+        headers:{
+          'Content-Type':'application/x-www-form-urlencoded'
+        },
+        body:formData
+      });
+      const text= await response.text();
+      alert(text);
+      if(response.status == 200){
+        window.location.href="./Feeds.html";
+      }
+    });
+
+</script>
+
+
+  
+</html>
