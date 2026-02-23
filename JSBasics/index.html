@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Input Manipulation</title>
+</head>
+<body>
+
+    <h2>User Form</h2>
+
+    <input type="text" id="username" placeholder="Enter your name">
+    <input type="number" id="age" placeholder="Enter your age">
+    <button id="showUser">Submit</button>
+
+    <div id="container"></div>
+
+    <script>
+        const bt = document.getElementById("showUser");
+        const ct = document.getElementById("container");
+
+        bt.addEventListener("click", () => {
+
+            const name = document.getElementById("username").value;
+            const age = document.getElementById("age").value;
+
+            // Create wrapper
+            const wrapper = document.createElement("div");
+
+            const h1 = document.createElement("h1");
+            h1.innerText = `My name is ${name} and I am ${age}`;
+
+            const del = document.createElement("button");
+            del.innerText = "Delete";
+            del.style.color = "red";
+
+            del.addEventListener("click", () => {
+                wrapper.remove();
+            });
+
+            wrapper.appendChild(h1);
+            wrapper.appendChild(del);
+
+            ct.appendChild(wrapper);
+        });
+    </script>
+
+</body>
+</html>

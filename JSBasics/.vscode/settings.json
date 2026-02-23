@@ -1,0 +1,6 @@
+{
+  "javascript.suggest.enabled": true,
+  "editor.quickSuggestions": { "other": true, "comments": false, "strings": false },
+  "javascript.implicitProjectConfig.checkJs": true,
+  "files.associations": { "*.js": "javascript" }
+}
